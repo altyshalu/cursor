@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chaos Concierge Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/chaos-concierge.css" />
+  </head>
+  <body>
+    <main class="dashboard-shell">
+      <aside class="side-nav" aria-label="Chaos Concierge navigation">
+        <div class="brand-lockup">
+          <div class="brand-mark">CC</div>
+          <div>
+            <p class="eyebrow">Social quest lab</p>
+            <h1>Chaos Concierge</h1>
+          </div>
+        </div>
+
+        <nav class="nav-stack">
+          <a class="nav-item active" href="#dashboard" aria-current="page">Dashboard</a>
+          <a class="nav-item" href="#quests">Quests</a>
+          <a class="nav-item" href="#matches">Meetups</a>
+          <a class="nav-item" href="#agents">Agents</a>
+        </nav>
+
+        <section class="safety-pill" aria-label="Safety status">
+          <span class="pulse-dot"></span>
+          <div>
+            <strong>Safety Agent online</strong>
+            <span>Public places only, exit button ready.</span>
+          </div>
+        </section>
+
+        <section class="passport-card" aria-label="Chaos passport">
+          <p class="eyebrow">Chaos passport</p>
+          <label>
+            <span>Codename</span>
+            <input id="codenameInput" type="text" value="Neon Tourist" maxlength="22" />
+          </label>
+          <label>
+            <span>Boundary</span>
+            <select id="boundarySelect">
+              <option value="Public places only">Public places only</option>
+              <option value="No photos of faces">No photos of faces</option>
+              <option value="Daytime meetups">Daytime meetups</option>
+            </select>
+          </label>
+          <button class="mini-action" id="updatePassport">Update Passport</button>
+        </section>
+      </aside>
+
+      <section class="main-panel" id="dashboard">
+        <header class="hero-panel">
+          <img src="assets/chaos-concierge-hero.png" alt="" class="hero-art" />
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <p class="eyebrow">Tonight's chaos route</p>
+            <h2>Turn a normal evening into a tiny urban legend.</h2>
+            <p class="hero-copy">
+              Pick your comfort level, invite strangers or friends, and let the agent crew build a strange but safe adventure.
+            </p>
+            <div class="hero-actions">
+              <button class="primary-action" id="generateQuest">Generate Quest</button>
+              <button class="secondary-action" id="partyMode">Party Mode</button>
+            </div>
+          </div>
+          <div class="hero-status">
+            <span>Live group pool</span>
+            <strong id="livePlayers">38</strong>
+          </div>
+        </header>
+
+        <section class="mission-strip" aria-label="Mission statistics">
+          <div>
+            <span>Codename</span>
+            <strong id="passportName">Neon Tourist</strong>
+          </div>
+          <div>
+            <span>Boundary</span>
+            <strong id="passportBoundary">Public places only</strong>
+          </div>
+          <div>
+            <span>Match energy</span>
+            <strong id="matchEnergy">92%</strong>
+          </div>
+          <div>
+            <span>Artifacts</span>
+            <strong id="artifactCount">0/3</strong>
+          </div>
+        </section>
+
+        <section class="control-band" aria-label="Quest controls">
+          <label class="control-card">
+            <span>Chaos level</span>
+            <select id="chaosLevel">
+              <option value="soft">Soft weird</option>
+              <option value="cinematic">Cinematic</option>
+              <option value="absurd">Absurd</option>
+              <option value="mystery">Mystery walk</option>
+            </select>
+          </label>
+
+          <label class="control-card">
+            <span>Social mode</span>
+            <select id="socialMode">
+              <option value="duo">Duo meetup</option>
+              <option value="group">Group quest</option>
+              <option value="solo">Solo chaos</option>
+              <option value="friends">Friends only</option>
+            </select>
+          </label>
+
+          <label class="control-card">
+            <span>Time</span>
+            <select id="timeBudget">
+              <option value="45">45 minutes</option>
+              <option value="90" selected>90 minutes</option>
+              <option value="150">2.5 hours</option>
+            </select>
+          </label>
+
+          <label class="toggle-card">
+            <input type="checkbox" id="lowBattery" />
+            <span>Low social battery</span>
+          </label>
+        </section>
+
+        <section class="content-grid">
+          <article class="quest-card featured" id="quests">
+            <div class="section-title">
+              <p class="eyebrow">Agent result</p>
+              <h3 id="questTitle">Soft Chaos Walk</h3>
+            </div>
+            <p id="questIntro">
+              Meet in a public cafe, trade color-based drink orders, then turn the city into a tiny movie set.
+            </p>
+            <ol class="quest-steps" id="questSteps"></ol>
+            <div class="quest-footer">
+              <span id="questTag">Duo safe route</span>
+              <div class="footer-actions">
+                <button class="small-action" id="startQuest">Start</button>
+                <button class="icon-action" id="saveQuest" aria-label="Save quest">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="map-card" id="interactiveMap" aria-label="Interactive quest route map">
+            <div class="map-lane"></div>
+            <button class="map-pin pin-one active" data-stop="0" aria-label="Route stop 1">1</button>
+            <button class="map-pin pin-two" data-stop="1" aria-label="Route stop 2">2</button>
+            <button class="map-pin pin-three" data-stop="2" aria-label="Route stop 3">3</button>
+            <button class="map-pin pin-four" data-stop="3" aria-label="Route stop 4">4</button>
+            <button class="map-pin custom-pin hidden" id="customMapPin" data-stop="custom" aria-label="Custom route stop">+</button>
+            <div class="map-hint">Click the map to drop a bonus stop</div>
+            <div class="route-card">
+              <span id="routeLabel">Meet point</span>
+              <strong>Public cafe</strong>
+              <small id="routeDetail">Start here and let Safety Agent confirm the public location.</small>
+              <button class="small-action route-action" id="addMapStop">Add to quest</button>
+            </div>
+          </article>
+
+          <article class="match-card" id="matches">
+            <div class="section-title">
+              <p class="eyebrow">Nearby players</p>
+              <h3>Quest matches</h3>
+            </div>
+            <div class="people-list" id="peopleList"></div>
+          </article>
+
+          <article class="progress-card">
+            <div class="section-title">
+              <p class="eyebrow">Active mission</p>
+              <h3 id="missionTitle">Not started</h3>
+            </div>
+            <div class="progress-rail" aria-label="Quest progress">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-meta">
+              <span id="progressLabel">0 of 4 steps complete</span>
+              <strong id="meetupBadge">Waiting</strong>
+            </div>
+            <button class="primary-action wide-action" id="checkInButton">Check in step</button>
+            <button class="danger-action" id="exitButton">Exit meetup safely</button>
+          </article>
+
+          <article class="agents-card" id="agents">
+            <div class="section-title">
+              <p class="eyebrow">Council</p>
+              <h3>Agent crew</h3>
+            </div>
+            <div class="agent-grid">
+              <button class="agent-chip active" data-agent="Chaos">Chaos</button>
+              <button class="agent-chip" data-agent="Safety">Safety</button>
+              <button class="agent-chip" data-agent="Social">Social</button>
+              <button class="agent-chip" data-agent="Vibe">Vibe</button>
+            </div>
+            <div class="agent-note" id="agentNote">
+              Chaos Agent suggests the strange parts. Safety Agent removes anything risky before the quest goes live.
+            </div>
+          </article>
+
+          <article class="chat-card">
+            <div class="section-title">
+              <p class="eyebrow">Meetup feed</p>
+              <h3>Quest chat</h3>
+            </div>
+            <div class="chat-log" id="chatLog"></div>
+            <div class="chat-controls">
+              <input id="chatInput" type="text" placeholder="Send a tiny mission update..." maxlength="70" />
+              <button class="small-action" id="sendChat">Send</button>
+            </div>
+          </article>
+
+          <article class="artifact-card">
+            <div class="section-title">
+              <p class="eyebrow">After meetup</p>
+              <h3>Adventure artifact</h3>
+            </div>
+            <div class="artifact-preview">
+              <span>Urban Myth Walk</span>
+              <strong id="artifactName">The Case of the Electric Lemonade</strong>
+              <small>Poster, badge, and story recap unlock after check-in.</small>
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">Quest saved to your summer chaos board.</div>
+    <script src="scripts/chaos-concierge.js"></script>
+  </body>
+</html>
